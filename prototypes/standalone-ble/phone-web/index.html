@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#f2efe5"><title>栖蝶 · 蓝牙遥控</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="debug.css"></head>
+<body>
+<main>
+  <header><div class="wordmark"><span class="mark">⋈</span> 栖蝶 <small>FLIGHT / 01</small></div><span id="linkStatus" class="pill">未连接</span></header>
+  <section class="intro"><div><p class="eyebrow">BUTTERFLY CONTROL</p><h1>让每一次扑翼，<br>稳一点。</h1></div><button id="connect" class="connect">连接蝴蝶 <span>↗</span></button></section>
+  <div id="message" class="message" role="status" aria-live="polite">先连接蓝牙，校准后再操作。当前程序默认锁住舵机输出。</div>
+  <section class="instruments" aria-label="姿态数据"><div><label>横滚 ROLL</label><strong id="roll">—<small>°</small></strong></div><div><label>俯仰 PITCH</label><strong id="pitch">—<small>°</small></strong></div><div><label>飞控状态</label><strong id="flightState" class="state">未连接</strong></div></section>
+  <div class="options"><button id="calibrate" disabled>◎ 静止校准</button><label class="toggle"><input id="assist" type="checkbox" disabled><span></span>横滚辅助 <small id="assistLabel">待台架验证</small></label></div>
+  <section class="controls">
+    <div class="control-column"><div class="control-title">01 <b>扑翼力度</b><output id="power">0<small>%</small></output></div>
+      <div id="throttlePad" class="throttle-pad" role="slider" aria-label="扑翼力度；在底部按住一秒解锁，上滑运行，松手停机" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div id="throttleFill" class="throttle-fill"></div><div class="ruler"><i>100</i><i>75</i><i>50</i><i>25</i><i>0</i></div>
+        <div id="throttleHandle" class="throttle-handle"></div><div id="holdLabel" class="hold-label">在底部按住 1 秒<br><b>解锁后上滑 · 松手停机</b></div>
+      </div></div>
+    <div class="control-column"><div class="control-title">02 <b>方向微调</b><output id="steering">0 / 0</output></div>
+      <div id="joystick" class="joystick" role="application" aria-label="左右转向与俯仰微调摇杆"><div class="crosshair"></div><span class="north">抬头</span><span class="south">低头</span><span class="west">左</span><span class="east">右</span><div id="stick" class="stick"><span>＋</span></div></div>
+      <p class="hint">另一只手调方向<br>松开摇杆，微调归零</p>
+    </div>
+  </section>
+  <button id="stop" class="stop">■ <b>立即停机</b><span>EMERGENCY STOP</span></button>
+  <section class="diagnostics" aria-label="飞行调试分析">
+    <div class="diag-head"><div><p class="eyebrow">FLIGHT DEBUG / IMU</p><h2 id="diagTitle">等待调试数据</h2></div><span id="diagQuality">离线</span></div>
+    <label class="test-context">试验环境 <select id="testContext"><option value="unknown">未标注</option><option value="bench">台架 / 手持 / 系留</option><option value="flight">自由飞行（已释放）</option></select></label>
+    <p id="diagExplain">连接后记录运动数据。停机后可查看可能原因与证据。</p>
+    <div class="metrics"><div><span>横滚角速度</span><b id="metricRollRate">—</b></div><div><span>垂向比力</span><b id="metricForce">—</b></div><div><span>比力波动 RMS</span><b id="metricVibration">—</b></div><div><span>差动指令</span><b id="metricMix">—</b></div></div>
+    <div id="diagFindings" aria-live="polite"></div>
+    <p class="plot-label">最近一次扑翼 · 横滚 / 俯仰（°，以设备时间为准）</p>
+    <svg id="debugPlot" viewBox="0 0 540 140" role="img" aria-label="横滚与俯仰记录曲线"></svg>
+    <div class="diag-actions"><span id="logCount">已记录 0 点</span><button id="reviewDebug">停机复盘</button><button id="exportDebug">导出 CSV</button><button id="exportJson">备份 JSON</button><button id="clearDebug">清空记录</button></div>
+    <small class="diag-note">这是基于 IMU 的线索分析，不是升力测量。左右升力、重心、舵机实际动作和电源故障需要视频或台架核对。记录最多 10 分钟；断线期间不会有手机记录。</small>
+  </section>
+  <footer><span id="detail">BLE · 等待设备</span><span>电池电压：未启用</span></footer>
+  <details><summary>第一次使用</summary><p>安卓使用附带 APK，或 Chrome 打开本页的 HTTPS 地址；iPhone 使用 Bluefy 打开相同 HTTPS 地址。普通 Safari 无法连接网页蓝牙。</p><p>先将机体放平并静止，点“静止校准”。只有输出引脚与机械行程已确认、IMU 校准成功后，才允许解锁。在左侧底部按住 1 秒，然后保持按住并上滑。松手、离开页面、断线都将请求停机；飞控还会检查 350 ms 指令超时。</p><p>急停会停止发送舵机控制脉冲，并不会物理切断舵机电源。首版辅助只做有限的横滚阻尼，不能定高、悬停或自动返航。</p></details>
+</main><script src="protocol.js"></script><script src="analysis.js"></script><script src="app.js"></script>
+</body></html>

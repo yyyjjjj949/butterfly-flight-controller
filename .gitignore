@@ -1,0 +1,49 @@
+# Local task files and generated deliveries
+/work/
+/outputs/
+/releases/
+**/firmware-bin/
+验证结果.json
+
+# Build products and caches
+__pycache__/
+*.py[cod]
+node_modules/
+.gradle/
+.idea/
+.vscode/
+**/build/
+*.class
+*.o
+*.obj
+*.exe
+*.elf
+*.map
+*.bin
+*.hex
+*.apk
+*.aab
+*.zip
+
+# Local configuration and signing material
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+bfly_config.json
+*.partial.*
+.DS_Store
+Thumbs.db
+
+# Other development credentials and local reports
+.npmrc
+.netrc
+.pypirc
+credentials.json
+*service-account*.json
