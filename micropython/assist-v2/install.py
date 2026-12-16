@@ -144,8 +144,8 @@ print(binascii.hexlify(_image_hash.digest()).decode())
 del _image_buf, _image_hash, _offset
 ''', timeout=30)
         if digest != FINGERPRINT['sha256']:
-            raise RuntimeError('原飞控与备份的版本不同，请先核对实际设备。')
-        print('原飞控版本已通过核对。')
+            raise RuntimeError('板上程序与备份的版本不同，请先核对实际设备。')
+        print('板上程序版本已通过核对。')
 
     def require_known_boot(self):
         content = self.read_file(BOOT).replace(b'\r\n', b'\n')

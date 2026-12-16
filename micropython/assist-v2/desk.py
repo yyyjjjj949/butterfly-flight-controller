@@ -268,7 +268,7 @@ class Desk:
         if not self.port.get().strip().upper().startswith('COM'):
             messagebox.showerror('需要串口', '选择一个 COM 串口。')
             return
-        if not messagebox.askokcancel('进入 USB 台架', '请断开舵机电源与手机遥控。连接后会暂停原飞控，断开时会重启。'):
+        if not messagebox.askokcancel('进入 USB 台架', '请断开舵机电源与手机遥控。连接后会暂停飞控程序，断开时会重启。'):
             return
         self.requests, self.events = queue.Queue(), queue.Queue()
         self.pending = True
@@ -342,7 +342,7 @@ class Desk:
                 break
             if event == 'ready':
                 self.connected, self.pending = True, False
-                self.status.set('USB 已连接 · 原飞控暂停，正在采样')
+                self.status.set('USB 已连接 · 飞控程序暂停，正在采样')
                 self.source.set('USB 实时姿态')
                 self.poses = []
                 self.pose_text.set(f'1 / 4 · {POSES[0]}')

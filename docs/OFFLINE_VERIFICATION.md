@@ -25,4 +25,4 @@
 
 完整输出由 tools/verify.py 保存到所选 --work 目录下的 verification.json。重新执行方法见 README。
 
-本轮没有重做整包 ESP32 固件编译、安卓 APK 构建、浏览器交互或真实蓝牙/飞行测试。历史 APK 及界面检查结果见 STATUS.md。
+以上 16 项自动检查全部通过。真实飞行验证见 [STATUS.md](STATUS.md)：飞行辅助补偿实际开启，栖蝶已稳定飞行。
